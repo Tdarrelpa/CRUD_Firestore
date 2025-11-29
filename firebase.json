@@ -7,8 +7,8 @@
             {
                 "default":
                 {
-                    "projectId":"modul-12-6bf23",
-                    "appId":"1:723847867932:android:def226ac3fadd0184bb9d9",
+                    "projectId":"tp-modul-database",
+                    "appId":"1:333803948536:android:f9771bc81eb8474e712e0d",
                     "fileOutput":"android/app/google-services.json"
                 }
             },
@@ -16,12 +16,12 @@
             {
                 "lib/firebase_options.dart":
                 {
-                    "projectId":"modul-12-6bf23",
+                    "projectId":"tp-modul-database",
                     "configurations":
                     {
-                        "android":"1:723847867932:android:def226ac3fadd0184bb9d9",
-                        "ios":"1:723847867932:ios:8aada9b6652e6b754bb9d9",
-                        "web":"1:723847867932:web:80219f3431b377524bb9d9"
+                        "android":"1:333803948536:android:f9771bc81eb8474e712e0d",
+                        "ios":"1:333803948536:ios:ea4716ffe0e319fa712e0d",
+                        "web":"1:333803948536:web:86622a108d4bc7fa712e0d"
                     }
                 }
             }

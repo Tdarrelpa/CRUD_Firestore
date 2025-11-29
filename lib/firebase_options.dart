@@ -18,8 +18,7 @@ class DefaultFirebaseOptions
   static FirebaseOptions get currentPlatform 
   {
     if (kIsWeb) {return web;}
-    switch (defaultTargetPlatform) 
-    {
+    switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
@@ -47,29 +46,29 @@ class DefaultFirebaseOptions
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCBoKIcFd9Iqz8rakDo90hUt6w5XELLMxI',
-    appId: '1:723847867932:web:80219f3431b377524bb9d9',
-    messagingSenderId: '723847867932',
-    projectId: 'modul-12-6bf23',
-    authDomain: 'modul-12-6bf23.firebaseapp.com',
-    storageBucket: 'modul-12-6bf23.firebasestorage.app',
-    measurementId: 'G-HP6SN8BPST',
+    apiKey: 'AIzaSyCbk8NXv1RJk8gXsT4-wTTjMzwJqXUvR4A',
+    appId: '1:333803948536:web:86622a108d4bc7fa712e0d',
+    messagingSenderId: '333803948536',
+    projectId: 'tp-modul-database',
+    authDomain: 'tp-modul-database.firebaseapp.com',
+    storageBucket: 'tp-modul-database.firebasestorage.app',
+    measurementId: 'G-LKC7X3H6CD',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCj_Qe-Z8PVh5YfWrRptMGSK0lMpJIVk8Y',
-    appId: '1:723847867932:android:def226ac3fadd0184bb9d9',
-    messagingSenderId: '723847867932',
-    projectId: 'modul-12-6bf23',
-    storageBucket: 'modul-12-6bf23.firebasestorage.app',
+    apiKey: 'AIzaSyDJYwMcIhKVRJuokF4I6UEZ1Cdzo92j20w',
+    appId: '1:333803948536:android:f9771bc81eb8474e712e0d',
+    messagingSenderId: '333803948536',
+    projectId: 'tp-modul-database',
+    storageBucket: 'tp-modul-database.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBFL2UVOcBDm-R8NfZyeVenA5GlMGnk99A',
-    appId: '1:723847867932:ios:8aada9b6652e6b754bb9d9',
-    messagingSenderId: '723847867932',
-    projectId: 'modul-12-6bf23',
-    storageBucket: 'modul-12-6bf23.firebasestorage.app',
+    apiKey: 'AIzaSyCa14fuYlBj-GBNUdcwaOLf03hcQnyuRx4',
+    appId: '1:333803948536:ios:ea4716ffe0e319fa712e0d',
+    messagingSenderId: '333803948536',
+    projectId: 'tp-modul-database',
+    storageBucket: 'tp-modul-database.firebasestorage.app',
     iosBundleId: 'com.example.tpmod12',
   );
 }
