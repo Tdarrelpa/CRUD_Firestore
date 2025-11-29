@@ -5,21 +5,21 @@ class FirestoreService
 {  
   CollectionReference<Map<String, dynamic>> users = FirebaseFirestore.instance.collection('pengguna');
   
-  // CREATE (change to async-await instead of return)
+  /// CREATE (change to async-await instead of return for void function principle of no return value)
   Future<void> addUser(String name, String description) async {await users.add({'nama': name, 'deskripsi': description});}
   
-  // READ (real-time)
+  /// READ (real-time)
   Stream<QuerySnapshot<Map<String, dynamic>>> getUsersSnapStreams() {return users.snapshots();}
 
   Future<QuerySnapshot<Map<String, dynamic>>> getUserRefresh() async {return await users.get();}
   
-  // UPDATE (change to async-await instead of return)
+  /// UPDATE (change to async-await instead of return for void function principle of no return value)
   Future<void> updateUser(String id, String name, String description) async {await users.doc(id).update({'nama': name, 'deskripsi': description});}
   
-  // DELETE (change to async-await instead of return)
+  /// DELETE (change to async-await instead of return for void function principle of no return value)
   Future<void> deleteUser(String id) async {await users.doc(id).delete();}
 
-  // CLEAR (content)
+  /// CLEAR (collection content, safe to use as only the data is deleted)
   Future<void> clear() async 
   {
     stdout.write('Attempting to clear all data from the "pengguna" collection...');
@@ -44,8 +44,13 @@ class FirestoreService
     catch (e) {stderr.write('Error during collection clear operation: $e');}
   }
 
-  // Delete collection inside Firestore (dangerous, do not use outside of disposal/ destructor method)
-  Future<void> _deleteEntirePenggunaCollectionUnsafe() async 
+  /**
+   * DISPOSE (Very dangerous, as this deletes collection inside Firestore while the user is still accessing the database itself, 
+   * resulting the chance of user being 'softlock' by the app (No CRUD operation is possible when this happens, 
+   * and it's hard for deinit the app itself, possible reinstall is needed for that situation), 
+   * do not use outside of disposal/ destructor method of any class that handles the app logic itself)
+   */
+  Future<void> dispose() async
   {
     try 
     {
@@ -61,12 +66,5 @@ class FirestoreService
     } 
     // Log the error for debugging purposes
     catch (e) {stderr.write('Error deleting "pengguna" collection during dispose: $e');}
-  }
-
-  //DISPOSE
-  void dispose()
-  {
-    users = {} as CollectionReference<Map<String, dynamic>>;
-    _deleteEntirePenggunaCollectionUnsafe();
   }
 }

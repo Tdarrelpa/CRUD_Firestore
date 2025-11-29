@@ -102,6 +102,7 @@ class _MyAppState extends State<MyApp>
                       {
                         return const TextStyle(
                           color: Color.fromARGB(255, 30, 136, 229),
+                          backgroundColor: Color.fromARGB(255, 238, 238, 238),
                           fontFamily: "Roboto",
                           fontSize: 14.0,
                           fontWeight: FontWeight.w500
@@ -135,6 +136,7 @@ class _MyAppState extends State<MyApp>
                         {
                           return const TextStyle(
                             color: Color.fromARGB(255, 30, 136, 229),
+                            backgroundColor: Color.fromARGB(255, 238, 238, 238),
                             fontFamily: "Roboto",
                             fontSize: 14.0,
                             fontWeight: FontWeight.w500
@@ -288,10 +290,10 @@ class _MyAppState extends State<MyApp>
     _refreshData();
   }
 
-  Future<void> _ubahData(String id, {String? currentName, String? currentDescription}) async 
+  Future<void> _ubahData(String id, {String currentName = '', String currentDescription = ''}) async 
   {
-    kontrollerNama.text = currentName ?? '';
-    kontrollerDeskripsi.text = currentDescription ?? '';
+    kontrollerNama.text = currentName;
+    kontrollerDeskripsi.text = currentDescription;
 
     final bool konfirmasi = await showDialog(
       context: context, 
@@ -316,6 +318,7 @@ class _MyAppState extends State<MyApp>
                   {
                     return const TextStyle(
                       color: Color.fromARGB(255, 30, 136, 229),
+                      backgroundColor: Color.fromARGB(255, 238, 238, 238),
                       fontFamily: "Roboto",
                       fontSize: 14.0,
                       fontWeight: FontWeight.w500
@@ -348,6 +351,7 @@ class _MyAppState extends State<MyApp>
                     {
                       return const TextStyle(
                         color: Color.fromARGB(255, 30, 136, 229),
+                        backgroundColor: Color.fromARGB(255, 238, 238, 238),
                         fontFamily: "Roboto",
                         fontSize: 14.0,
                         fontWeight: FontWeight.w500
@@ -619,7 +623,7 @@ class _MyAppState extends State<MyApp>
                 foregroundColor: WidgetStateProperty.resolveWith<Color>(
                   (Set<WidgetState> states) 
                   {
-                    if (states.contains(WidgetState.pressed)) {return Color.fromARGB(255, 25, 118, 210);} // Warna saat ditekan
+                    if (states.contains(WidgetState.pressed)) {return Colors.blue.shade700;} // Warna saat ditekan
                     return Colors.blue; // Warna default
                   },
                 ),
@@ -652,7 +656,7 @@ class _MyAppState extends State<MyApp>
                 backgroundColor: WidgetStateProperty.resolveWith<Color>(
                   (Set<WidgetState> states) 
                   {
-                    if (states.contains(WidgetState.pressed)) {return Color.fromARGB(255, 211, 47, 47);} // Warna saat ditekan
+                    if (states.contains(WidgetState.pressed)) {return Colors.red.shade700;} // Warna saat ditekan
                     return Colors.red; // Warna default
                   },
                 ),
@@ -764,7 +768,7 @@ class _MyAppState extends State<MyApp>
                 foregroundColor: WidgetStateProperty.resolveWith<Color>(
                   (Set<WidgetState> states) 
                   {
-                    if (states.contains(WidgetState.pressed)) {return Color.fromARGB(255, 25, 118, 210);} // Warna saat ditekan
+                    if (states.contains(WidgetState.pressed)) {return Colors.blue.shade700;} // Warna saat ditekan
                     return Colors.blue; // Warna default
                   },
                 ),
@@ -797,7 +801,7 @@ class _MyAppState extends State<MyApp>
                 backgroundColor: WidgetStateProperty.resolveWith<Color>(
                   (Set<WidgetState> states) 
                   {
-                    if (states.contains(WidgetState.pressed)) {return Color.fromARGB(255, 211, 47, 47);} // Warna saat ditekan
+                    if (states.contains(WidgetState.pressed)) {return Colors.red.shade700;} // Warna saat ditekan
                     return Colors.red; // Warna default
                   },
                 ),
@@ -893,90 +897,185 @@ class _MyAppState extends State<MyApp>
   @override
   Widget build(BuildContext context) 
   {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'CRUD firestore',
-          style: TextStyle(
-            color: Colors.deepOrange,
-            fontFamily: "Roboto",
-            fontSize: 24.0,
-            fontWeight: FontWeight.w700
-          )
-        ),
-        actions: <Widget>[
-          IconButton(
-            style: ButtonStyle(
-              iconColor: WidgetStateProperty.resolveWith<Color>(
-                (Set<WidgetState> states)
-                {
-                  if (states.contains(WidgetState.pressed)) {return Colors.red.shade700;}
-                  return Colors.red;
-                }
+    return StreamBuilder<QuerySnapshot<Object?>>(
+      stream: firestoreService.getUsersSnapStreams(), 
+      builder: (context, AsyncSnapshot<QuerySnapshot<Object?>> snapshot)
+      {
+        final List<QueryDocumentSnapshot<Object?>> docs = snapshot.data?.docs ?? [];
+        
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text(
+              'CRUD firestore',
+              style: TextStyle(
+                color: Colors.deepOrange,
+                fontFamily: "Roboto",
+                fontSize: 24.0,
+                fontWeight: FontWeight.w700
               )
             ),
-            onPressed: _deleteAllUsers, 
-            icon: Icon(Icons.delete)
-          )
-        ],
-      ),
-      body: StreamBuilder<QuerySnapshot>(
-        stream: firestoreService.getUsersSnapStreams(), 
-        builder: (BuildContext context, AsyncSnapshot<QuerySnapshot<Object?>> snapshot) 
-        {
-          if (snapshot.connectionState == ConnectionState.waiting) {return const Center(child: CircularProgressIndicator());}
-          if (snapshot.hasError) {return const Center(child: Text("Terjadi kesalahan saat mengambil data!"));}
-          final List<QueryDocumentSnapshot<Object?>> docs = snapshot.data?.docs ?? [];
-          if (docs.isEmpty) {return const Center(child: Text("Tidak ada data!"));}
-          return ListView.builder(
-            itemCount: docs.length,
-            itemBuilder: (BuildContext context, int index)
-            {
-              final Map<String, dynamic> data = docs[index].data() as Map<String, dynamic>;
-              final String docId = docs[index].id;
-              return ListTile(
-                title: Text(data['nama']),
-                subtitle: Text('Deskripsi: ${data['deskripsi']}'),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    IconButton(
-                      style: ButtonStyle(
-                        iconColor: WidgetStateProperty.resolveWith<Color>(
-                          (Set<WidgetState> states)
-                          {
-                            if (states.contains(WidgetState.pressed)) {return Colors.lightBlue.shade700;} // Warna saat ditekan
-                            return Colors.lightBlue; // Warna default
-                          }
-                        )
-                      ),
-                      icon: const Icon(Icons.edit),
-                      onPressed: () => _ubahData(docId, currentName: data['nama'], currentDescription: data['deskripsi'],),
-                    ),
-                    IconButton(
-                      style: ButtonStyle(
-                        iconColor: WidgetStateProperty.resolveWith<Color>(
-                          (Set<WidgetState> states)
-                          {
-                            if (states.contains(WidgetState.pressed)) {return Colors.red.shade700;} // Warna saat ditekan
-                            return Colors.red; // Warna default
-                          }
-                        )
-                      ),
-                      icon: Icon(Icons.delete),
-                      onPressed: () => _deleteUsersById(docId),
-                    )
-                  ],
+            actions: <Widget>[
+              IconButton(
+                style: ButtonStyle(
+                  iconColor: WidgetStateProperty.resolveWith<Color>(
+                    (Set<WidgetState> states)
+                    {
+                      if (states.contains(WidgetState.pressed)) {return Colors.red.shade700;}
+                      return Colors.red;
+                    }
+                  )
                 ),
-              );
+                onPressed: docs.isEmpty ? null : _deleteAllUsers, 
+                icon: Icon(Icons.delete)
+              )
+            ],
+          ),
+          // 3 'if-then's from previous code has been moved to this 3-layered ternary
+          body: (snapshot.connectionState == ConnectionState.waiting) 
+          ? const Center(child: CircularProgressIndicator(color: Colors.deepOrange)) 
+          : (snapshot.hasError) 
+          ? Center(child: Text(
+              "Terjadi kesalahan saat mengambil data!",
+              style: WidgetStateTextStyle.resolveWith(
+                (Set<WidgetState> states)
+                {
+                  if (states.contains(WidgetState.pressed)) 
+                  {
+                    return const TextStyle(
+                      color: Colors.grey,
+                      fontFamily: "Roboto",
+                      fontWeight: FontWeight.w500
+                    );
+                  }
+                  return const TextStyle(
+                    color: Colors.black,
+                    fontFamily: "Roboto",
+                    fontWeight: FontWeight.w300
+                  );
+                }
+              )
+            ))
+          : (docs.isEmpty) 
+          ? Center(child: Text(
+              "Tidak ada data!",
+              style: WidgetStateTextStyle.resolveWith(
+                (Set<WidgetState> states)
+                {
+                  if (states.contains(WidgetState.pressed)) 
+                  {
+                    return const TextStyle(
+                      color: Colors.grey,
+                      fontFamily: "Roboto",
+                      fontWeight: FontWeight.w500
+                    );
+                  }
+                  return const TextStyle(
+                    color: Colors.black,
+                    fontFamily: "Roboto",
+                    fontWeight: FontWeight.w300
+                  );
+                }
+              ),
+            ))
+          : ListView.builder(
+            itemCount: docs.length,
+            itemBuilder: (context, int index)
+            {
+              final Map<String, dynamic> firebaseDataItem = docs[index].data() as Map<String, dynamic>;
+              final String docId = docs[index].id;
+
+              return Padding(
+                padding: EdgeInsetsGeometry.symmetric(vertical: 4.0, horizontal: 8.0),
+                child: GestureDetector(
+                  onTap: () =>  Navigator.push(
+                    context, 
+                    MaterialPageRoute(builder: (context) => FirebaseDetailPage(
+                      firebaseItem: firebaseDataItem,
+                      documentId: docId,
+                    ))
+                  ),
+                  child: Card(
+                    elevation: 0,
+                    margin: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                      side: const BorderSide(
+                        color: Color.fromARGB(255, 230, 230, 230),
+                        width: 1
+                      ),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.person,
+                        color: Colors.grey,
+                      ),
+                      title: Text(
+                        firebaseDataItem['nama'] ?? 'John/ Jane Doe',
+                        style: const TextStyle(
+                          fontFamily: "Roboto",
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.normal
+                        ),
+                      ),
+                      subtitle: Text(
+                        firebaseDataItem['deskripsi'] ?? 'Lorem Ipsum Dolor Sit Amet...',
+                        maxLines: 1, // Maksimal 1 baris
+                        overflow: TextOverflow.ellipsis, // Gunakan '...' Apabila melebihi batas
+                        style: const TextStyle(
+                          fontFamily: "Roboto",
+                          fontSize: 14.0,
+                          fontWeight: FontWeight.normal
+                        ),
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          IconButton(
+                            style: ButtonStyle(
+                              iconColor: WidgetStateProperty.resolveWith<Color>(
+                                (Set<WidgetState> states)
+                                {
+                                  if (states.contains(WidgetState.pressed)) {return Colors.lightBlue.shade700;} // Warna saat ditekan
+                                  return Colors.lightBlue; // Warna default
+                                }
+                              )
+                            ),
+                            icon: const Icon(Icons.edit),
+                            onPressed: () => _ubahData(
+                              docId, 
+                              currentName: firebaseDataItem['nama'], 
+                              currentDescription: firebaseDataItem['deskripsi']
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          IconButton(
+                            style: ButtonStyle(
+                              iconColor: WidgetStateProperty.resolveWith<Color>(
+                                (Set<WidgetState> states)
+                                {
+                                  if (states.contains(WidgetState.pressed)) {return Colors.red.shade700;} // Warna saat ditekan
+                                  return Colors.red; // Warna default
+                                }
+                              )
+                            ),
+                            icon: const Icon(Icons.delete),
+                            onPressed: () => _deleteUsersById(docId),
+                          )
+                        ],
+                      ),
+                      
+                    ),
+                  ),
+                ),
+              );              
             }
-          );
-        }
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: tampilSnackBar,
-        child: Icon(Icons.add)
-      ),
+          ),
+          floatingActionButton: FloatingActionButton(
+            onPressed: tampilSnackBar,
+            child: Icon(Icons.add)
+          )
+        );
+      }
     );
   }
 }
@@ -985,9 +1084,10 @@ class _MyAppState extends State<MyApp>
 class FirebaseDetailPage extends StatelessWidget 
 {
   final Map<String, dynamic> firebaseItem;
+  final String documentId;
   
   // Mencegah laman detail kosong
-  const FirebaseDetailPage({super.key, required this.firebaseItem});
+  const FirebaseDetailPage({super.key, required this.firebaseItem, required this.documentId});
 
   @override
   Widget build(BuildContext context) 
@@ -1028,16 +1128,18 @@ class FirebaseDetailPage extends StatelessWidget
               ),
             ),
             const SizedBox(height: 15),
-            Text(
-              'ID Dokumen: ${firebaseItem["id"]}',
-              style: const TextStyle(
-                fontSize: 12.0,
-                color: Colors.grey,
-                fontFamily: "Roboto",
-                fontWeight: FontWeight.w300
+            Center(
+              child: Text(
+                'ID Dokumen: $documentId',
+                style: const TextStyle(
+                  fontSize: 12.0,
+                  color: Colors.grey,
+                  fontFamily: "Roboto",
+                  fontWeight: FontWeight.w300
+                ),
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 20),
             Text(
               description,
               style: const TextStyle(
