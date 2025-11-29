@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "723847867932",
+    "project_id": "modul-12-6bf23",
+    "storage_bucket": "modul-12-6bf23.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:723847867932:android:def226ac3fadd0184bb9d9",
+        "android_client_info": {
+          "package_name": "com.example.tpmod12"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCj_Qe-Z8PVh5YfWrRptMGSK0lMpJIVk8Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
